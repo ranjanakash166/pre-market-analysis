@@ -42,7 +42,11 @@ export async function loadPriorDayCatalog(): Promise<PriorDayCatalog> {
       // non-fatal on read-only / tmp issues
     }
     return live;
-  } catch {
+  } catch (err) {
+    console.error(
+      "[prior-day] Live Sensibull fetch failed, falling back to cache:",
+      err instanceof Error ? err.message : err,
+    );
     const cached =
       (await readCatalogFile(runtimeCachePath())) ?? (await readCatalogFile(committedFallbackPath()));
     if (cached) return cached;

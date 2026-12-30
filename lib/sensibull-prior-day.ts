@@ -1,9 +1,10 @@
 import { priorDayAnalysisSchema, priorDayCatalogSchema, type PriorDayAnalysis, type PriorDayCatalog } from "@/lib/prior-day-schema";
 
-const SENSIBULL_KLRHM_URL = "https://api.sensibull.com/v1/klrhm_data";
+const SENSIBULL_KLRHM_URL = "https://oxide.sensibull.com/v1/compute/klrhm/english";
 const DAY_LIMIT = 6;
 
 type SensibullDayRaw = {
+  date?: string;
   chart?: string;
   open_interest?: string;
   pcr?: string;
@@ -47,7 +48,9 @@ function mapDay(isoDate: string, raw: SensibullDayRaw): PriorDayAnalysis {
  * Server-side only (API CORS is locked to web.sensibull.com).
  */
 export async function fetchPriorDayCatalog(limit = DAY_LIMIT): Promise<PriorDayCatalog> {
-  const res = await fetch(SENSIBULL_KLRHM_URL, {
+  const safeLimit = Math.max(1, Math.min(limit, 20));
+  const url = `${SENSIBULL_KLRHM_URL}?limit=${safeLimit}`;
+  const res = await fetch(url, {
     headers: {
       Accept: "application/json",
       "User-Agent":
@@ -55,35 +58,39 @@ export async function fetchPriorDayCatalog(limit = DAY_LIMIT): Promise<PriorDayC
       Origin: "https://web.sensibull.com",
       Referer: "https://web.sensibull.com/",
     },
-    // Cache at the Next data cache for one hour when used from RSC / route handlers.
-    next: { revalidate: 3600 },
+    // Cache at the Next data cache for 5 minutes when used from RSC / route handlers.
+    next: { revalidate: 300 },
   });
 
   if (!res.ok) {
     throw new Error(`Sensibull prior-day fetch failed (${res.status})`);
   }
 
-  const payload = (await res.json()) as {
-    status?: boolean;
-    data?: { english?: Record<string, string> };
+  const body = (await res.json()) as {
+    success?: boolean;
+    payload?: SensibullDayRaw[];
   };
 
-  const english = payload.data?.english;
-  if (!english || typeof english !== "object") {
-    throw new Error("Sensibull response missing english day map");
+  if (!Array.isArray(body.payload)) {
+    throw new Error("Sensibull response missing payload array");
   }
 
-  const dates = Object.keys(english).sort();
-  const latest = dates.slice(-Math.max(1, limit));
+  const sorted = [...body.payload]
+    .filter((entry): entry is SensibullDayRaw & { date: string } => typeof entry?.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.date))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, safeLimit);
 
   const days: PriorDayAnalysis[] = [];
-  for (const date of latest.reverse()) {
+  for (const entry of sorted) {
     try {
-      const parsed = JSON.parse(english[date]) as SensibullDayRaw;
-      days.push(mapDay(date, parsed));
+      days.push(mapDay(entry.date, entry));
     } catch {
       // skip malformed day payloads
     }
+  }
+
+  if (days.length === 0) {
+    throw new Error("Sensibull response contained no valid prior-day entries");
   }
 
   return priorDayCatalogSchema.parse({
