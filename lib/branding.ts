@@ -1,6 +1,10 @@
 /** Product identity — import from UI and metadata. */
 
-export const SITE_NAME = "Twickers";
+export const SITE_NAME = "Cognibull";
+
+/** Canonical production origin and display host. */
+export const SITE_URL = "https://www.cognibull.live";
+export const SITE_DOMAIN = "www.cognibull.live";
 
 /** Shipped feature on the home dashboard. */
 export const FEATURE_PRE_MARKET = "India pre-market briefing";

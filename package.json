@@ -1,7 +1,7 @@
 {
   "name": "pre-market-analysis",
   "version": "1.0.0",
-  "description": "Twickers — India pre-market briefing (A/B/C modes) powered by frontier AI models",
+  "description": "Cognibull — India pre-market briefing (A/B/C modes) powered by frontier AI models",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -1,4 +1,4 @@
--- Twickers — X feed ingestion & analysis. Apply to Neon, Supabase, RDS, or local Postgres.
+-- Cognibull — X feed ingestion & analysis. Apply to Neon, Supabase, RDS, or local Postgres.
 -- gen_random_uuid() requires pgcrypto (Neon/Supabase include it).
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;

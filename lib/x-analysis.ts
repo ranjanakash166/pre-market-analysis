@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { describeActiveAiModel, generateJsonTextFromPrompt } from "@/lib/ai";
+import { SITE_NAME } from "@/lib/branding";
 import {
   completeAnalysisRun,
   createAnalysisRun,
@@ -24,7 +25,7 @@ function buildBatchPrompt(handle: string, tweets: { tweetId: string; createdAt: 
     .slice()
     .reverse()
     .map((t) => `- (${t.createdAt}) [${t.tweetId}] ${t.text.replace(/\s+/g, " ").trim()}`);
-  return `You are Twickers — an assistant that reads curated X accounts for market-aware traders.
+  return `You are ${SITE_NAME} — an assistant that reads curated X accounts for market-aware traders.
 
 Account: @${handle}
 
@@ -75,7 +76,7 @@ export async function runBatchAnalysisForAccount(accountId: string, handle: stri
       ? normalized.data
       : {
           raw: parsed,
-          parseError: "Payload did not match Twickers X-feed schema.",
+          parseError: `Payload did not match ${SITE_NAME} X-feed schema.`,
         };
 
     const outputId = await insertAnalysisOutput({

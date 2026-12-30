@@ -1,13 +1,13 @@
-# Twickers
+# Cognibull
 
-**Twickers** is a markets clarity product. This repository ships the first feature: an **India pre-market briefing** — A/B/C trader modes, AI-generated reports, live index enrichment, and cached reads.
+**Cognibull** is a markets clarity product. This repository ships the first feature: an **India pre-market briefing** — A/B/C trader modes, AI-generated reports, live index enrichment, and cached reads.
 
 ## Setup
 
 1. Copy `.env.example` to `.env.local`.
 2. Set `AI_API_KEY` with your provider API key (`GEMINI_API_KEY` is still accepted as a legacy alias).
 3. Optionally set `AI_MODEL` for the generation model id (`GEMINI_MODEL` still works).
-4. Apply `db/schema.sql` to your Postgres database (includes Twickers ingest + auth/billing tables).
+4. Apply `db/schema.sql` to your Postgres database (includes Cognibull ingest + auth/billing tables).
 5. Configure auth + billing envs in `.env.local`:
    - `AUTH_SECRET`, `AUTH_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
    - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`

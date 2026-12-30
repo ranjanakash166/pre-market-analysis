@@ -6,7 +6,7 @@ import { fetchPriorDayCatalog } from "@/lib/sensibull-prior-day";
 
 function runtimeCachePath(): string {
   if (process.env.VERCEL) {
-    return path.join(os.tmpdir(), "twickers-prior-day", "latest.json");
+    return path.join(os.tmpdir(), "cognibull-prior-day", "latest.json");
   }
   return path.join(process.cwd(), ".cache", "prior-day", "latest.json");
 }

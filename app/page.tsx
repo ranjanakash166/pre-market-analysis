@@ -178,7 +178,7 @@ export default function HomePage() {
       >
         <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">Learn module to build profitable habits</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-emerald-100/90 md:text-base">
-          Beyond daily reports, Twickers helps traders grow. The Learn module breaks down key concepts so users trade with
+          Beyond daily reports, {SITE_NAME} helps traders grow. The Learn module breaks down key concepts so users trade with
           process, discipline, and better risk-adjusted decision making.
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-3">

@@ -7,7 +7,7 @@ import type { GeneratedReport, StoredReport, TraderMode } from "@/types/report";
 /** Writable on Vercel serverless (`/var/task` is read-only). Local dev uses project `.cache`. */
 function reportsCacheDir(): string {
   if (process.env.VERCEL) {
-    return path.join(os.tmpdir(), "twickers-reports");
+    return path.join(os.tmpdir(), "cognibull-reports");
   }
   return path.join(process.cwd(), ".cache", "reports");
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { auth } from "@/auth";
-import { FEATURE_PRE_MARKET, SITE_NAME, SITE_TAGLINE } from "@/lib/branding";
+import { FEATURE_PRE_MARKET, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/branding";
 import { NavBar } from "@/components/nav-bar";
 import { SessionProvider } from "@/components/providers/session-provider";
 import "./globals.css";
@@ -14,7 +14,7 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.twickers.xyz"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${SITE_NAME} — AI pre-market intelligence`,
     template: `%s · ${SITE_NAME}`,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    url: "https://www.twickers.xyz",
+    url: SITE_URL,
     title: `${SITE_NAME} — AI pre-market intelligence`,
     description: `${FEATURE_PRE_MARKET} with actionable insights, scenarios, and source-backed context.`,
     siteName: SITE_NAME,

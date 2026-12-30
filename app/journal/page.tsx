@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { JournalManager } from "@/components/trading-journal/journal-manager";
-import { pageTitle } from "@/lib/branding";
+import { pageTitle, SITE_NAME } from "@/lib/branding";
 
 export const metadata = {
   title: pageTitle("Trading Journal"),
-  description: "Journal your trades, review process mistakes, and track execution consistency inside Twickers.",
+  description: `Journal your trades, review process mistakes, and track execution consistency inside ${SITE_NAME}.`,
 };
 
 export default async function JournalPage() {

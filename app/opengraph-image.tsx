@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_DOMAIN, SITE_NAME } from "@/lib/branding";
 
 export const size = {
   width: 1200,
@@ -45,7 +46,7 @@ export default function OpenGraphImage() {
               <rect x="16.5" y="11" width="3" height="4.5" rx="0.7" fill="#0f172a" stroke="none" />
             </svg>
           </div>
-          <div style={{ fontSize: 36, fontWeight: 800, letterSpacing: 0.5 }}>Twickers</div>
+          <div style={{ fontSize: 36, fontWeight: 800, letterSpacing: 0.5 }}>{SITE_NAME}</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 14, maxWidth: "88%" }}>
@@ -55,7 +56,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        <div style={{ fontSize: 24, color: "#94a3b8" }}>www.twickers.xyz</div>
+        <div style={{ fontSize: 24, color: "#94a3b8" }}>{SITE_DOMAIN}</div>
       </div>
     ),
     { ...size },

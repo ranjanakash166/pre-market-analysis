@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { SITE_NAME } from "@/lib/branding";
 
 type BillingPlan = {
   id: string;
@@ -102,7 +103,7 @@ export default function SubscribePage() {
 
       const options: Record<string, unknown> = {
         key: out.razorpayKeyId,
-        name: "Twickers",
+        name: SITE_NAME,
         description: "Subscription checkout",
         theme: { color: "#6366f1" },
         currency: out.currency,

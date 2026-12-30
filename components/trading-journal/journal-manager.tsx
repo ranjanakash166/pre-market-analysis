@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { BookOpenText, Pencil, Plus, Search, Trash2, TrendingDown, TrendingUp } from "lucide-react";
+import { SITE_NAME } from "@/lib/branding";
 import {
   aggregateJournalAnalytics,
   journalSideWarnings,
@@ -589,7 +590,7 @@ export function JournalManager() {
               <BookOpenText className="mx-auto h-10 w-10 text-slate-500" aria-hidden />
               <h3 className="mt-4 text-lg font-semibold text-white">No trades logged yet</h3>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-400">
-                Start with your first trade entry so Twickers can become your review loop, not just your market prep tool.
+                Start with your first trade entry so {SITE_NAME} can become your review loop, not just your market prep tool.
               </p>
               <button
                 type="button"
